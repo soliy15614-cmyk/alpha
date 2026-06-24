@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Captcha Solver API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #333;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Alpha Captcha Solver</h2>
+    <p>உங்கள் Captcha குறியீட்டை கீழே உள்ளிடவும்:</p>
+    
+    <input type="text" id="captchaInput" placeholder="Enter Captcha Here">
+    <br>
+    <button onclick="solveCaptcha()">Solve Captcha</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // உங்கள் Captcha-வை JavaScript மூலம் கையாளும் பகுதி
+    function solveCaptcha() {
+        const userInput = document.getElementById('captchaInput').value;
+        const resultDiv = document.getElementById('result');
+
+        if (userInput === "") {
+            resultDiv.style.color = "red";
+            resultDiv.innerHTML = "தயவுசெய்து ஏதேனும் உள்ளிடவும்!";
+            return;
+        }
+
+        // இங்கு உங்கள் Solver லாஜிக் (Logic) வர வேண்டும்
+        resultDiv.style.color = "#007bff";
+        resultDiv.innerHTML = "Processing: " + userInput;
+
+        // உதாரணத்திற்கு ஒரு சிறிய பதில்
+        setTimeout(() => {
+            resultDiv.style.color = "green";
+            resultDiv.innerHTML = "Captcha Solved Successfully! Status: OK";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
